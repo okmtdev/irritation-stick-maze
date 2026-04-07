@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>いらいらぼう めいろ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- タイトル画面 -->
+  <div id="title-screen" class="screen active">
+    <div class="title-container">
+      <h1>🏁 いらいらぼう<br>めいろ 🏁</h1>
+      <div class="stage-buttons">
+        <button class="stage-btn" data-stage="0">
+          <span class="stage-icon">🌱</span>
+          <span class="stage-name">かんたん</span>
+          <span class="clear-badge" id="clear-0" style="display:none;">✅</span>
+        </button>
+        <button class="stage-btn" data-stage="1">
+          <span class="stage-icon">🌿</span>
+          <span class="stage-name">ふつう</span>
+          <span class="clear-badge" id="clear-1" style="display:none;">✅</span>
+        </button>
+        <button class="stage-btn" data-stage="2">
+          <span class="stage-icon">🌳</span>
+          <span class="stage-name">むずかしい</span>
+          <span class="clear-badge" id="clear-2" style="display:none;">✅</span>
+        </button>
+        <button class="stage-btn locked" data-stage="3" id="extra-btn">
+          <span class="stage-icon">⭐</span>
+          <span class="stage-name">えくすとら</span>
+          <span class="clear-badge" id="clear-3" style="display:none;">✅</span>
+          <span class="lock-badge" id="lock-3">🔒</span>
+        </button>
+      </div>
+      <p class="hint-text">めいろを　とおって　ゴールしよう！</p>
+    </div>
+  </div>
+
+  <!-- ゲーム画面 -->
+  <div id="game-screen" class="screen">
+    <div class="game-hud">
+      <div class="hud-left" id="hearts"></div>
+      <div class="hud-center">
+        <span id="timer">60</span><span class="timer-label">びょう</span>
+      </div>
+      <div class="hud-right">
+        <button id="pause-btn" class="icon-btn">⏸</button>
+      </div>
+    </div>
+    <div class="canvas-wrapper" id="canvas-wrapper">
+      <canvas id="game-canvas"></canvas>
+    </div>
+    <p class="game-hint" id="game-hint">かべに　さわらないように　ゴールしよう！</p>
+  </div>
+
+  <!-- ポーズ画面 -->
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <h2>⏸ おやすみちゅう</h2>
+      <button id="resume-btn" class="action-btn">つづける</button>
+      <button id="quit-btn" class="action-btn secondary">タイトルにもどる</button>
+    </div>
+  </div>
+
+  <!-- ゲームオーバー画面 -->
+  <div id="gameover-overlay" class="overlay hidden">
+    <div class="overlay-box gameover">
+      <h2>💔 ゲームオーバー</h2>
+      <p id="gameover-reason"></p>
+      <button id="retry-btn" class="action-btn">もういちど</button>
+      <button id="gameover-title-btn" class="action-btn secondary">タイトルにもどる</button>
+    </div>
+  </div>
+
+  <!-- クリア画面 -->
+  <div id="clear-overlay" class="overlay hidden">
+    <div class="overlay-box clear">
+      <h2>🎉 クリア！ 🎉</h2>
+      <p id="clear-time"></p>
+      <p id="clear-hearts"></p>
+      <button id="next-stage-btn" class="action-btn">つぎのステージ</button>
+      <button id="clear-title-btn" class="action-btn secondary">タイトルにもどる</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

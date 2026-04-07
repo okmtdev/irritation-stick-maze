@@ -1,0 +1,275 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Meiryo', sans-serif;
+  background: #f0e6d3;
+  overflow: hidden;
+  height: 100dvh;
+  width: 100vw;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ===== タイトル画面 ===== */
+.title-container {
+  text-align: center;
+  padding: 20px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.title-container h1 {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  color: #e8652b;
+  text-shadow: 3px 3px 0 #f5c842;
+  margin-bottom: 30px;
+  line-height: 1.3;
+}
+
+.stage-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 10px;
+}
+
+.stage-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  border: 3px solid #c48a3f;
+  border-radius: 16px;
+  background: #fff8ee;
+  color: #5a3e1b;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 0 #c48a3f;
+  font-family: inherit;
+}
+
+.stage-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #c48a3f;
+}
+
+.stage-btn.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stage-btn.locked:active {
+  transform: none;
+  box-shadow: 0 4px 0 #c48a3f;
+}
+
+.stage-icon {
+  font-size: 1.5em;
+}
+
+.stage-name {
+  flex: 1;
+  text-align: left;
+}
+
+.clear-badge {
+  font-size: 1.3em;
+}
+
+.lock-badge {
+  font-size: 1.3em;
+}
+
+.hint-text {
+  margin-top: 24px;
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  color: #8a6e4e;
+}
+
+/* ===== ゲーム画面 ===== */
+#game-screen {
+  justify-content: flex-start;
+  background: #e8dcc8;
+}
+
+.game-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 800px;
+  padding: 8px 16px;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+}
+
+.hud-left {
+  display: flex;
+  gap: 4px;
+}
+
+.hud-center {
+  font-weight: bold;
+  color: #5a3e1b;
+}
+
+.timer-label {
+  font-size: 0.7em;
+  margin-left: 4px;
+}
+
+.icon-btn {
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  background: none;
+  border: 2px solid #c48a3f;
+  border-radius: 10px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px;
+  overflow: hidden;
+}
+
+#game-canvas {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  touch-action: none;
+  cursor: none;
+}
+
+.game-hint {
+  text-align: center;
+  padding: 6px 16px 10px;
+  font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+  color: #8a6e4e;
+}
+
+/* ===== オーバーレイ ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-box {
+  background: #fff8ee;
+  border-radius: 20px;
+  padding: 30px 36px;
+  text-align: center;
+  max-width: 360px;
+  width: 90%;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+.overlay-box h2 {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  margin-bottom: 16px;
+  color: #5a3e1b;
+}
+
+.overlay-box.gameover h2 {
+  color: #d32f2f;
+}
+
+.overlay-box.clear h2 {
+  color: #e8652b;
+}
+
+.overlay-box p {
+  font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+  color: #5a3e1b;
+  margin-bottom: 10px;
+}
+
+.action-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: clamp(1rem, 4vw, 1.2rem);
+  border: 3px solid #e8652b;
+  border-radius: 14px;
+  background: #e8652b;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+  transition: transform 0.1s;
+}
+
+.action-btn:active {
+  transform: scale(0.96);
+}
+
+.action-btn.secondary {
+  background: #fff8ee;
+  color: #e8652b;
+}
+
+/* ===== アニメーション ===== */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.shake {
+  animation: shake 0.4s ease-out;
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 480px) {
+  .overlay-box {
+    padding: 24px 20px;
+  }
+  .game-hud {
+    padding: 6px 10px;
+  }
+}
+
+@media (min-width: 768px) and (min-height: 600px) {
+  .title-container h1 {
+    margin-bottom: 40px;
+  }
+  .stage-buttons {
+    gap: 16px;
+  }
+}

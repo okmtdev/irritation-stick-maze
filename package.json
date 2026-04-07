@@ -1,0 +1,10 @@
+{
+  "name": "irritation-stick-maze",
+  "version": "1.0.0",
+  "description": "いらいらぼう めいろゲーム - Kids Maze Game",
+  "scripts": {
+    "dev": "python3 -m http.server 8080 --directory src",
+    "build": "node build.js",
+    "preview": "python3 -m http.server 8080 --directory dist"
+  }
+}
